@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor Trail Effect</title>
+    <style>
+        .trail {
+            position: absolute;
+            pointer-events: none;
+            font-size: 24px;
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        const imges = [
+            "✨", "💫", "🔥", "🌟", "❤️", "🌈", "💎", "🎉", "⚡", "🌸",
+            "🍀", "🍎", "🍩", "🍕", "🎶", "⭐", "☀️", "🌙", "❄️", "🌊",
+            "🐱", "🐶", "🦋", "🐠", "🐧", "❤️", "🦄", "🐍", "🐢", "🐞",
+            "🚗", "🚀", "✈️", "🏀", "⚽", "🎮", "🎲", "🎁", "🛸", "🪐"
+        ];
+
+
+        document.addEventListener("mousemove", (e) => {
+            const span = document.createElement("span");
+            span.className = "trail";
+            span.innerText = imges[Math.floor(Math.random() * imges.length)];
+            span.style.left = e.clientX - 10 + "px";
+            span.style.top = e.clientY - 10 + "px";
+            document.body.appendChild(span);
+
+            setTimeout(() => {
+                span.remove();
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>
